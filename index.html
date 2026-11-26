@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Linkdrop — Create a link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #1558C9;
+      --accent: #D4FF24;
+      --headline-accent: #1558C9;
+      --page-bg: #f5f7fb;
+      --text: #030407;
+      --muted: #727d91;
+      --soft-muted: #8a93a3;
+      --subtle-muted: #a0a7b5;
+      --card: #fff;
+      --card-glass: rgba(255, 255, 255, .82);
+      --control-bg: #fff;
+      --border: #e9ebf2;
+      --soft-border: #e8e8f4;
+      --control-border: #e3e5ee;
+      --input-text: #222b3d;
+      --placeholder: #a4acba;
+      --copy-text: #4a5365;
+      --benefits-text: #778194;
+      --eyebrow-bg: rgba(255, 255, 255, .72);
+      --input-icon-bg: #f2f1ff;
+      --copy-hover-bg: #f7f7fb;
+      --card-shadow: 0 18px 48px rgba(39, 49, 79, .09), 0 2px 6px rgba(39, 49, 79, .03);
+      --result-link: #1558C9;
+      --eyebrow-accent: rgba(21, 88, 201, .16);
+      --benefit-accent: #1558C9;
+      font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--page-bg);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page-bg: #030407;
+      --headline-accent: #D4FF24;
+      --text: #edf0fa;
+      --muted: #a7aec0;
+      --soft-muted: #969eb2;
+      --subtle-muted: #747d91;
+      --card: #10131b;
+      --card-glass: rgba(16, 19, 27, .94);
+      --control-bg: #0b0d13;
+      --border: #272c39;
+      --soft-border: #272c39;
+      --control-border: #303645;
+      --input-text: #e7eaf4;
+      --placeholder: #80899d;
+      --copy-text: #d3d7e3;
+      --benefits-text: #a4acc0;
+      --eyebrow-bg: rgba(16, 19, 27, .88);
+      --input-icon-bg: rgba(21, 88, 201, .2);
+      --copy-hover-bg: #171b26;
+      --card-shadow: 0 18px 48px rgba(0, 0, 0, .28), 0 2px 6px rgba(0, 0, 0, .15);
+      --result-link: #D4FF24;
+      --eyebrow-bg: rgba(21, 88, 201, .14);
+      --soft-border: rgba(21, 88, 201, .34);
+      --eyebrow-accent: rgba(212, 255, 36, .18);
+      --benefit-accent: #D4FF24;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--page-bg);
+      transition: background-color .2s ease, color .2s ease;
+    }
+
+    button, input { font: inherit; }
+
+    .page {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .page::before, .page::after {
+      position: absolute;
+      z-index: -1;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      content: "";
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    .page::before {
+      top: 125px;
+      left: -245px;
+      background: radial-gradient(circle, rgba(21, 88, 201, .2), rgba(21, 88, 201, 0) 70%);
+    }
+
+    .page::after {
+      right: -230px;
+      bottom: 8px;
+      background: radial-gradient(circle, rgba(212, 255, 36, .12), rgba(212, 255, 36, 0) 70%);
+    }
+
+    header {
+      display: flex;
+      width: min(1120px, calc(100% - 48px));
+      height: 84px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 2px;
+      background: var(--primary);
+      box-shadow: none;
+      color: var(--accent);
+    }
+
+    .brand-mark svg { width: 18px; height: 18px; }
+
+    .header-note {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    #theme-toggle {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid var(--control-border);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    #theme-toggle:hover { background: var(--copy-hover-bg); }
+    #theme-toggle svg { width: 16px; height: 16px; color: var(--primary); }
+    #theme-toggle:focus-visible { outline: 3px solid rgba(21, 88, 201, .4); outline-offset: 3px; }
+    #theme-toggle .moon-icon { display: none; }
+    :root[data-theme="dark"] #theme-toggle .sun-icon { display: none; }
+    :root[data-theme="dark"] #theme-toggle .moon-icon { display: block; }
+
+    main {
+      display: grid;
+      flex: 1;
+      place-items: center;
+      padding: 38px 24px 70px;
+    }
+
+    .content {
+      width: min(100%, 650px);
+      margin-top: -22px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.15px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--eyebrow-accent);
+    }
+
+    h1 {
+      margin: 24px 0 14px;
+      font-size: clamp(38px, 7vw, 58px);
+      font-weight: 600;
+      letter-spacing: -1.8px;
+      line-height: 1.12;
+    }
+
+    h1 em {
+      color: var(--headline-accent);
+      font-style: normal;
+    }
+
+    .intro {
+      max-width: 440px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .creator {
+      margin-top: 37px;
+      padding: 18px 16px 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 0;
+      background: var(--card);
+      box-shadow: none;
+      text-align: left;
+    }
+
+    .field-label {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .15s ease;
+    }
+
+    .input-wrap {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 4px rgba(21, 88, 201, .12);
+    }
+
+    .input-icon {
+      display: grid;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 0;
+      background: var(--input-icon-bg);
+      color: var(--primary);
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    .input-icon svg { width: 17px; height: 17px; }
+
+    .input-wrap:focus-within .input-icon {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .creator:has(.input-wrap:focus-within) .field-label { color: var(--primary); }
+
+    #destination {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--input-text);
+      font-size: 15px;
+    }
+
+    #destination::placeholder { color: var(--placeholder); }
+
+    .button-row { padding: 10px 0 0; }
+
+    #create-button {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 0;
+      background: var(--primary);
+      box-shadow: none;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .18s ease;
+    }
+
+    #create-button:hover {
+      background: #1049A8;
+    }
+
+    #create-button:focus-visible {
+      outline: 2px solid rgba(21, 88, 201, .55);
+      outline-offset: 2px;
+    }
+
+    #create-button svg { width: 17px; height: 17px; color: var(--accent); }
+
+    .helper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 15px 0 0;
+      color: var(--soft-muted);
+      font-size: 12px;
+    }
+
+    .helper svg { width: 14px; height: 14px; color: var(--soft-muted); }
+
+    #message {
+      min-height: 20px;
+      margin: 12px 0 0;
+      color: #c03d53;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    #home-screen.details-mode > :not(#details-screen) { display: none; }
+    #details-screen { display: none; }
+    #details-screen.visible { display: block; }
+
+    .details-heading {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+
+    .details-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .content.details-layout {
+      width: min(100%, 760px);
+    }
+
+    .details-card {
+      margin-top: 32px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      background: var(--card);
+      text-align: left;
+    }
+
+    .detail-block + .detail-block {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      display: block;
+      overflow-wrap: anywhere;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .original-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .detail-original {
+      min-width: 0;
+      flex: 1;
+      color: var(--result-link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .edit-original-button {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--control-border);
+      border-radius: 0;
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .edit-original-button:hover { background: var(--copy-hover-bg); }
+    .edit-original-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    .detail-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .detail-options label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .detail-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 12px;
+      border: 1px solid var(--control-border);
+      border-radius: 0;
+      background: var(--control-bg);
+      color: var(--input-text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .detail-input:focus-visible {
+      border-color: var(--primary);
+      outline: 2px solid rgba(21, 88, 201, .4);
+      outline-offset: 1px;
+    }
+
+    .extension-input-wrap {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+    }
+
+    .extension-prefix {
+      padding-left: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .extension-input-wrap .detail-input {
+      min-width: 0;
+      border: 0;
+    }
+
+    .extension-input-wrap:focus-within {
+      border-color: var(--primary);
+      outline: 2px solid rgba(21, 88, 201, .4);
+      outline-offset: 1px;
+    }
+
+    .extension-input-wrap .detail-input:focus-visible {
+      border: 0;
+      outline: 0;
+    }
+
+    .domain-note, .tracking-note {
+      margin: 10px 0 0;
+      color: var(--soft-muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .access-row {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    #access-link {
+      display: block;
+      min-width: 0;
+      flex: 1;
+      align-content: center;
+      overflow-wrap: anywhere;
+      color: var(--result-link);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    #copy-access {
+      min-width: 78px;
+      padding: 0 12px;
+      border: 1px solid var(--control-border);
+      border-radius: 0;
+      background: var(--control-bg);
+      color: var(--copy-text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    #copy-access:hover { background: var(--copy-hover-bg); }
+    #copy-access:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    .details-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .settings-status {
+      min-height: 18px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .settings-status.error { color: #d64545; }
+
+    .save-settings {
+      min-height: 42px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 0;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .save-settings:hover { background: #1049A8; }
+    .save-settings:disabled { cursor: wait; opacity: .7; }
+    .save-settings:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    .text-button {
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--control-border);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .text-button:hover { background: var(--copy-hover-bg); }
+    .text-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    .benefits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 23px;
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--benefits-text);
+      font-size: 12px;
+    }
+
+    .benefit {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .benefit svg { width: 15px; height: 15px; color: var(--benefit-accent); }
+
+    footer {
+      padding: 20px 24px 25px;
+      color: var(--subtle-muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      header { width: calc(100% - 36px); height: 72px; }
+      .header-note { display: none; }
+      main { padding: 28px 18px 50px; }
+      .content { margin-top: -8px; }
+      h1 { letter-spacing: -1.5px; }
+      .intro { font-size: 14px; }
+      .creator { margin-top: 29px; }
+      .creator { padding: 16px 12px 12px; }
+      .input-wrap { min-height: 52px; gap: 9px; padding: 0 9px; }
+      #destination { font-size: 14px; }
+      .benefits { gap: 13px 18px; margin-top: 25px; padding-top: 14px; }
+      .detail-options { grid-template-columns: 1fr; }
+      .content.details-layout { width: 100%; }
+      .details-card { margin-top: 25px; padding: 19px 16px; }
+      .detail-block + .detail-block { margin-top: 21px; padding-top: 19px; }
+      .detail-options { gap: 19px; margin-top: 22px; }
+      .original-row { flex-direction: column; gap: 12px; }
+      .edit-original-button { width: 100%; }
+      .details-actions { flex-wrap: wrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#" aria-label="Linkdrop home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3-3A4.5 4.5 0 0 0 13 4.14l-1.72 1.72M14 10.5a4.5 4.5 0 0 0-6.36 0l-3 3A4.5 4.5 0 0 0 11 19.86l1.72-1.72" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        linkdrop
+      </a>
+      <span class="header-note">A simpler way to share</span>
+      <button id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>
+        <span id="theme-label">Light</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="content" id="home-screen" aria-labelledby="page-title">
+        <div class="eyebrow"><span aria-hidden="true"></span> Your link, ready to go</div>
+        <h1 id="page-title">One link.<br><em>One easy share.</em></h1>
+        <p class="intro">Paste a destination below and create a handy link you can copy and share in seconds.</p>
+
+        <form class="creator" id="link-form" novalidate>
+          <label class="field-label" for="destination">Destination URL</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3-3A4.5 4.5 0 0 0 13 4.14l-1.72 1.72M14 10.5a4.5 4.5 0 0 0-6.36 0l-3 3A4.5 4.5 0 0 0 11 19.86l1.72-1.72" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <input id="destination" name="destination" type="text" inputmode="url" autocomplete="url" placeholder="Paste your long link here..." aria-label="Destination link" aria-describedby="helper message" required>
+          </div>
+          <div class="button-row">
+            <button id="create-button" type="submit">
+              Create URL
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <p class="helper" id="helper">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Your link stays yours — no account needed
+        </p>
+        <p id="message" role="alert" aria-live="polite"></p>
+
+        <section id="details-screen" aria-labelledby="details-title" aria-live="polite">
+          <div class="eyebrow"><span aria-hidden="true"></span> Link created</div>
+          <h2 class="details-heading" id="details-title">Your link is ready.</h2>
+          <p class="details-intro">Review your destination, customize the link settings, and copy the access URL.</p>
+
+          <div class="details-card">
+            <div class="detail-block">
+              <span class="detail-label">Original URL</span>
+              <div class="original-row">
+                <a class="detail-value detail-original" id="original-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+                <button class="edit-original-button" id="edit-original" type="button">Edit original URL</button>
+              </div>
+            </div>
+
+            <div class="detail-options">
+              <div>
+                <label for="domain-input">Domain</label>
+                <input class="detail-input" id="domain-input" type="text" inputmode="url" autocomplete="url" placeholder="Use this site's domain">
+                <p class="domain-note">Leave blank to use this site. A custom domain must be configured to point here.</p>
+              </div>
+              <div>
+                <label for="slug-input">Custom link</label>
+                <input class="detail-input" id="slug-input" type="text" autocomplete="off" placeholder="e.g. summer-launch">
+                <p class="domain-note">Letters, numbers, and hyphens only.</p>
+              </div>
+              <div>
+                <label for="extension-input">File extension <span aria-hidden="true">(optional)</span></label>
+                <div class="extension-input-wrap">
+                  <span class="extension-prefix" aria-hidden="true">.</span>
+                  <input class="detail-input" id="extension-input" type="text" inputmode="text" autocomplete="off" maxlength="10" placeholder="pdf">
+                </div>
+                <p class="domain-note">For example, pdf or html.</p>
+              </div>
+            </div>
+
+            <div class="detail-block">
+              <span class="detail-label">Tracking code</span>
+              <code class="detail-value" id="tracking-code"></code>
+              <p class="tracking-note">This code identifies the link. Visit and click analytics need a tracking backend.</p>
+            </div>
+
+            <div class="detail-block">
+              <span class="detail-label">Access link</span>
+              <div class="access-row">
+                <a id="access-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+                <button id="copy-access" type="button">Copy link</button>
+              </div>
+              <p class="domain-note" id="access-note">The access link redirects to your original URL.</p>
+            </div>
+          </div>
+
+          <p class="settings-status" id="settings-status" role="status" aria-live="polite"></p>
+          <div class="details-actions">
+            <button class="save-settings" id="save-settings" type="button">Save changes</button>
+            <button class="text-button" id="create-another" type="button">Create another link</button>
+          </div>
+        </section>
+
+        <div class="benefits" aria-label="Features">
+          <span class="benefit">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Quick to create
+          </span>
+          <span class="benefit">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Easy to copy
+          </span>
+          <span class="benefit">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            No sign-up
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <footer>Simple links. Made for sharing.</footer>
+  </div>
+
+  <script>
+    const themeToggle = document.querySelector("#theme-toggle");
+    const themeLabel = document.querySelector("#theme-label");
+    const storedTheme = localStorage.getItem("linkdrop-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initialTheme = storedTheme === "light" || storedTheme === "dark"
+      ? storedTheme
+      : (prefersDark ? "dark" : "light");
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+      themeLabel.textContent = theme === "dark" ? "Dark" : "Light";
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#030407" : "#f5f7fb";
+    }
+
+    setTheme(initialTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("linkdrop-theme", nextTheme);
+      setTheme(nextTheme);
+    });
+
+    async function decodeDestination(value) {
+      const format = value[0];
+      const payload = format === "b" || format === "c" ? value.slice(1) : value;
+      const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+      const binary = atob(padded);
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+
+      if (format === "c") {
+        if (typeof DecompressionStream !== "function") {
+          throw new Error("This browser cannot open compressed links.");
+        }
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+        return new TextDecoder().decode(await new Response(stream).arrayBuffer());
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    const redirectParams = new URLSearchParams(window.location.hash.slice(1));
+    const redirectDestination = redirectParams.get("u") || redirectParams.get("go");
+    if (redirectDestination) {
+      (async () => {
+        try {
+          const decoded = redirectParams.has("u")
+            ? await decodeDestination(redirectDestination)
+            : redirectDestination;
+          const url = new URL(decoded);
+          if (url.protocol === "http:" || url.protocol === "https:") {
+            window.location.replace(url.href);
+          }
+        } catch {
+          // Leave the page visible if the redirect URL is malformed.
+        }
+      })();
+    }
+
+    const form = document.querySelector("#link-form");
+    const input = document.querySelector("#destination");
+    const message = document.querySelector("#message");
+    const homeScreen = document.querySelector("#home-screen");
+    const detailsScreen = document.querySelector("#details-screen");
+    const originalUrl = document.querySelector("#original-url");
+    const trackingCode = document.querySelector("#tracking-code");
+    const domainInput = document.querySelector("#domain-input");
+    const slugInput = document.querySelector("#slug-input");
+    const extensionInput = document.querySelector("#extension-input");
+    const accessLink = document.querySelector("#access-link");
+    const accessNote = document.querySelector("#access-note");
+    const copyAccessButton = document.querySelector("#copy-access");
+    const saveSettingsButton = document.querySelector("#save-settings");
+    const settingsStatus = document.querySelector("#settings-status");
+    let activeLink = null;
+    let editingDestination = false;
+
+    function cleanPageUrl() {
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.hash = "";
+      return url;
+    }
+
+    async function apiRequest(path, { method = "GET", body, editToken } = {}) {
+      const headers = { Accept: "application/json" };
+      if (body !== undefined) headers["Content-Type"] = "application/json";
+      if (editToken) headers.Authorization = "Bearer " + editToken;
+      const response = await fetch(path, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body)
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || `Request failed (${response.status}).`);
+      return payload;
+    }
+
+    function showDetails(link) {
+      activeLink = link;
+      editingDestination = false;
+      homeScreen.classList.add("details-mode");
+      homeScreen.classList.add("details-layout");
+      detailsScreen.classList.add("visible");
+      originalUrl.href = link.destination;
+      originalUrl.textContent = link.destination;
+      trackingCode.textContent = link.tracking_code || link.code;
+      domainInput.value = link.domain || "";
+      slugInput.value = link.slug || "";
+      extensionInput.value = link.extension || "";
+      accessLink.href = link.access_url;
+      accessLink.textContent = link.access_url;
+      const isCustomDomain = domainInput.value &&
+        domainInput.value.toLowerCase() !== window.location.host.toLowerCase();
+      accessNote.textContent = isCustomDomain
+        ? "Custom domains need DNS and HTTPS configured to point to this server."
+        : "This compact URL is stored on the server and redirects to your destination.";
+      settingsStatus.textContent = "";
+      settingsStatus.classList.remove("error");
+      window.scrollTo(0, 0);
+    }
+
+    function showHome() {
+      homeScreen.classList.remove("details-mode");
+      homeScreen.classList.remove("details-layout");
+      detailsScreen.classList.remove("visible");
+      const url = cleanPageUrl();
+      history.replaceState(null, "", url.href);
+      editingDestination = false;
+      window.scrollTo(0, 0);
+    }
+
+    async function loadCurrentView() {
+      if (new URLSearchParams(window.location.search).get("view") !== "details") {
+        homeScreen.classList.remove("details-mode");
+        homeScreen.classList.remove("details-layout");
+        detailsScreen.classList.remove("visible");
+        return;
+      }
+      try {
+        const link = JSON.parse(sessionStorage.getItem("linkdrop-current-link") || "null");
+        if (!link || !link.code || !link.edit_token) throw new Error("Create a link to view its settings.");
+        const current = await apiRequest(`/api/links/${encodeURIComponent(link.code)}`, {
+          editToken: link.edit_token
+        });
+        showDetails({ ...current, edit_token: link.edit_token });
+      } catch (error) {
+        console.error("Could not load the created link details.", error);
+        message.textContent = error.message || "Could not load this link. Check that the server is running.";
+        showHome();
+      }
+    }
+
+    for (const field of [domainInput, slugInput, extensionInput]) {
+      field.addEventListener("input", () => {
+        settingsStatus.textContent = "Unsaved changes";
+        settingsStatus.classList.remove("error");
+      });
+    }
+
+    window.addEventListener("popstate", loadCurrentView);
+
+    document.querySelector("#edit-original").addEventListener("click", () => {
+      if (!activeLink) return;
+      input.value = activeLink.destination;
+      showHome();
+      editingDestination = true;
+      document.querySelector("#create-button").textContent = "Save destination";
+      input.focus();
+    });
+
+    document.querySelector("#create-another").addEventListener("click", () => {
+      input.value = "";
+      message.textContent = "";
+      activeLink = null;
+      document.querySelector("#create-button").textContent = "Create URL";
+      showHome();
+      input.focus();
+    });
+
+    copyAccessButton.addEventListener("click", async () => {
+      if (!accessLink.href) return;
+      try {
+        await navigator.clipboard.writeText(accessLink.href);
+        copyAccessButton.textContent = "Copied!";
+        window.setTimeout(() => { copyAccessButton.textContent = "Copy link"; }, 1800);
+      } catch {
+        accessNote.textContent = "Couldn't copy automatically. Select and copy the access link above.";
+      }
+    });
+
+    saveSettingsButton.addEventListener("click", async () => {
+      if (!activeLink) return;
+      saveSettingsButton.disabled = true;
+      settingsStatus.textContent = "Saving changes…";
+      settingsStatus.classList.remove("error");
+      try {
+        const updated = await apiRequest(`/api/links/${encodeURIComponent(activeLink.code)}`, {
+          method: "PATCH",
+          editToken: activeLink.edit_token,
+          body: {
+            destination: activeLink.destination,
+            domain: domainInput.value.trim(),
+            slug: slugInput.value.trim().toLowerCase(),
+            extension: extensionInput.value.trim().replace(/^\.+/, "").toLowerCase()
+          }
+        });
+        activeLink = { ...updated, edit_token: activeLink.edit_token };
+        let sessionStored = true;
+        try {
+          sessionStorage.setItem("linkdrop-current-link", JSON.stringify(activeLink));
+        } catch (error) {
+          sessionStored = false;
+          console.error("Could not save the link edit token in this tab.", error);
+        }
+        showDetails(activeLink);
+        settingsStatus.textContent = sessionStored
+          ? "Changes saved."
+          : "Changes saved, but browser storage is unavailable; editing after reload won't work.";
+        if (!sessionStored) settingsStatus.classList.add("error");
+      } catch (error) {
+        settingsStatus.textContent = error.message || "Could not save link settings.";
+        settingsStatus.classList.add("error");
+      } finally {
+        saveSettingsButton.disabled = false;
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "";
+
+      const value = input.value.trim();
+      if (!value) {
+        message.textContent = "Enter a link to get started.";
+        input.focus();
+        return;
+      }
+
+      let destination;
+      try {
+        destination = new URL(/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(value) ? value : `https://${value}`);
+      } catch {
+        message.textContent = "That link doesn't look right. Check it and try again.";
+        input.focus();
+        return;
+      }
+
+      if (destination.protocol !== "http:" && destination.protocol !== "https:") {
+        message.textContent = "Please enter a web link that starts with http:// or https://.";
+        input.focus();
+        return;
+      }
+
+      const createButton = document.querySelector("#create-button");
+      createButton.disabled = true;
+      try {
+        let link;
+        if (editingDestination && activeLink) {
+          link = await apiRequest(`/api/links/${encodeURIComponent(activeLink.code)}`, {
+            method: "PATCH",
+            editToken: activeLink.edit_token,
+            body: {
+              destination: destination.href,
+              domain: activeLink.domain,
+              slug: activeLink.slug,
+              extension: activeLink.extension || ""
+            }
+          });
+          link.edit_token = activeLink.edit_token;
+        } else {
+          const created = await apiRequest("/api/links", {
+            method: "POST",
+            body: { destination: destination.href }
+          });
+          link = { ...created, edit_token: created.edit_token };
+        }
+        activeLink = link;
+        let sessionStored = true;
+        try {
+          sessionStorage.setItem("linkdrop-current-link", JSON.stringify(link));
+        } catch (error) {
+          sessionStored = false;
+          console.error("Could not save the link edit token in this tab.", error);
+        }
+        document.querySelector("#create-button").textContent = "Create URL";
+        const detailsUrl = cleanPageUrl();
+        detailsUrl.searchParams.set("view", "details");
+        history.pushState({ view: "details" }, "", detailsUrl.href);
+        showDetails(link);
+        if (!sessionStored) {
+          settingsStatus.textContent = "Link created, but browser storage is unavailable; editing after reload won't work.";
+          settingsStatus.classList.add("error");
+        }
+      } catch (error) {
+        message.textContent = error.message || "Couldn't create the short link. Check that the server is running.";
+        console.error("Could not create or update the link.", error);
+      } finally {
+        createButton.disabled = false;
+      }
+    });
+
+    loadCurrentView();
+  </script>
+</body>
+</html>
